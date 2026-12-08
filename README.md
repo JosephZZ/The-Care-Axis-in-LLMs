@@ -1,4 +1,4 @@
-# The Care Axis in LLM Agents
+# Who Do LLMs Care About? A Care Axis That Steers Their Decisions
 
 **Zhou Ziheng, Ying Nian Wu, Demetri Terzopoulos** (UCLA) · *Paper to be released*
 
