@@ -1,6 +1,6 @@
 # The Care Axis in LLM Agents
 
-**Zhou Ziheng** · *Paper to be released*
+**Zhou Ziheng, Ying Nian Wu, Demetri Terzopoulos** (UCLA) · *Paper to be released*
 
 Project page: see the `docs/` folder (served with GitHub Pages).
 

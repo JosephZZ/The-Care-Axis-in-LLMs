@@ -84,11 +84,11 @@ footer{{border-top:1px solid var(--border);text-align:center;color:var(--sec);fo
 </style></head><body>
 <nav><div class="in"><a class="brand" href="#top">The Care Axis</a>{nav}<span class="lang">{T['lang']}<a href="{other[0]}">{other[1]}</a></span></div></nav>
 <header class="hero" id="top"><span class="badge">{T['badge']}</span><p class="kicker">{html.escape(kicker)}</p><h1>Who Do LLMs Care About?<br><span style="font-size:.62em;font-weight:400;color:#333">A Care Axis That Steers Their Decisions</span></h1>{'<p class="kicker" style="color:#555;font-weight:400">LLM 在乎谁？一条左右其决策的 care 轴</p>' if LANG == "zh" else ""}
-<p class="authors">Zhou Ziheng</p><p class="lead">{html.escape(lead)}</p>
+<p class="authors">Zhou Ziheng · Ying Nian Wu · Demetri Terzopoulos<br><span style="color:#888;font-size:.9em">University of California, Los Angeles</span></p><p class="lead">{html.escape(lead)}</p>
 <div class="btns"><span class="btn">{T['btn1']}</span><span class="btn">{T['btn2']}</span></div></header>
 {''.join(secs)}
 <section class="sec{' alt' if len(ORDER) % 2 else ''} findings" id="findings"><div class="inner"><h2>{T['findings']}</h2><ul>{findings}</ul></div></section>
-<footer>Zhou Ziheng · {html.escape(title)} · {T['badge']}</footer>
+<footer>Zhou Ziheng, Ying Nian Wu, Demetri Terzopoulos · {html.escape(title)} · {T['badge']}</footer>
 </body></html>"""
 open(os.path.join(DOCS, OUTFILE), "w").write(page); open(os.path.join(DOCS, ".nojekyll"), "w").write("")
 print("wrote", OUTFILE, len(page))
