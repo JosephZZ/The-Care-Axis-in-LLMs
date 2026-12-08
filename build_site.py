@@ -42,7 +42,7 @@ async def shoot():
     return out
 H = asyncio.run(shoot())
 cover = open(os.path.join(SL, "cover.html")).read(); close = open(os.path.join(SL, "close.html")).read()
-title = "Who Do LLMs Care About? A Care Axis That Steers Their Decisions"; kicker = get(r'<p class="q">(.*?)</p>', cover); lead = get(r'<p class="lead"[^>]*>(.*?)</p>', cover)
+title = "Notice, Weigh, Act: How LLM Agents Decide Whose Harm Counts"; kicker = get(r'<p class="q">(.*?)</p>', cover); lead = get(r'<p class="lead"[^>]*>(.*?)</p>', cover)
 anchors = {v[2]: v[0] for v in NAV[LANG] if v[2]}
 secs = []
 for i, sid in enumerate(ORDER):
@@ -83,7 +83,7 @@ footer{{border-top:1px solid var(--border);text-align:center;color:var(--sec);fo
 @media (max-width:640px){{.hero h1{{font-size:1.8rem}} .sec h2{{font-size:1.25rem}}}}
 </style></head><body>
 <nav><div class="in"><a class="brand" href="#top">The Care Axis</a>{nav}<span class="lang">{T['lang']}<a href="{other[0]}">{other[1]}</a></span></div></nav>
-<header class="hero" id="top"><span class="badge">{T['badge']}</span><p class="kicker">{html.escape(kicker)}</p><h1>Who Do LLMs Care About?<br><span style="font-size:.62em;font-weight:400;color:#333">A Care Axis That Steers Their Decisions</span></h1>{'<p class="kicker" style="color:#555;font-weight:400">LLM 在乎谁？一条左右其决策的 care 轴</p>' if LANG == "zh" else ""}
+<header class="hero" id="top"><span class="badge">{T['badge']}</span><p class="kicker">{html.escape(kicker)}</p><h1>Notice, Weigh, Act<br><span style="font-size:.62em;font-weight:400;color:#333">How LLM Agents Decide Whose Harm Counts</span></h1>{'<p class="kicker" style="color:#555;font-weight:400">注意、权衡、行动：LLM 智能体如何决定谁的伤害算数</p>' if LANG == "zh" else ""}
 <p class="authors">Zhou Ziheng · Ying Nian Wu · Demetri Terzopoulos<br><span style="color:#888;font-size:.9em">University of California, Los Angeles</span></p><p class="lead">{html.escape(lead)}</p>
 <div class="btns"><span class="btn">{T['btn1']}</span><span class="btn">{T['btn2']}</span></div></header>
 {''.join(secs)}
