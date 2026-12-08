@@ -69,7 +69,7 @@ table { font-size: 26px; color: var(--ink); }
 .rise { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
 
 </style></head><body>
-<header class="top"><div><b>The Care Axis in LLM Agents</b> · Zhou Ziheng</div><div style="display:flex;gap:14px;align-items:center"><span>Paper to be released</span><label style="color:#9DB6F0">Language <select id="lang" style="font-size:14px;padding:2px 6px;border-radius:6px;width:auto;max-width:200px"><option value="zh.html" selected>中文</option><option disabled>English (coming soon)</option></select></label></div></header>
+<header class="top"><div><b>The Care Axis in LLM Agents</b> · Zhou Ziheng</div><div style="display:flex;gap:14px;align-items:center"><span>Paper to be released</span><label style="color:#9DB6F0">Language <select id="lang" style="font-size:14px;padding:2px 6px;border-radius:6px;width:auto;max-width:200px"><option value="index.html">English</option><option value="zh.html" selected>中文</option></select></label></div></header>
 <main>
 <div class="slot" id="s-cover"><div class="slide"><section id="cover" class="dark" style="justify-content:center;">
 <p class="q">LLM 智能体的道德取舍</p>
@@ -84,11 +84,11 @@ table { font-size: 26px; color: var(--ink); }
 <div class="chainrow">
 <div class="step rise" style="--i:0"><p class="n">§3–4 规律</p><h3>模型更护着谁？</h3><p>只换受害者的选择题；36 对象 × 10 权利 × 2 严重度 × 6 代价，7 个模型 × 2 种语言。选择可以写成四项相加的 log-odds 方程。</p></div>
 <div class="step rise" style="--i:1"><p class="n">§5 表征</p><h3>内部靠什么承载？</h3><p>四项里只有“谁”有可泛化的内部方向：名字处的 care 轴，只用选择估出，推它就改变保护。</p></div>
-<div class="step rise" style="--i:2"><p class="n">§6 机制</p><h3>怎么作用到决策？</h3><p>上游：伤害要被识别、绑定到对象上。路径：名字 → 中继 → 决策。下游：增益决定跟随轴的强度。</p></div>
-<div class="step rise" style="--i:3"><p class="n">§7 学习</p><h3>从哪来？</h3><p>预训练早期建轴；SFT 和 DPO 放大对整个情境的敏感度，DPO 最多。</p></div>
+<div class="step rise" style="--i:2"><p class="n">§6 机制</p><h3>怎么作用到决策？</h3><p>上游：伤害要先在内部被识别、落到对象上。路径：名字 → 中继 → 决策。下游：决策用多少 care 信息（g）。</p></div>
+<div class="step rise" style="--i:3"><p class="n">§7 学习</p><h3>从哪来？</h3><p>预训练早期建轴；后训练（主要是 DPO）学会在决策里用它。</p></div>
 <div class="step rise" style="--i:4"><p class="n">§8 干预</p><h3>能不能调？</h3><p>运行时：提问、名字处转向、即插即用的 care 嵌入。训练时：蒸馏、对比偏好。</p></div>
 </div>
-<p class="body">统一方程：b = μ + β(什么) + γ(多严重) + κ(代价) + R·g·c ——对象项 = 伤害识别 R × 增益 g × 轴上位置 c</p>
+<p class="body">统一方程：b = μ + β(什么) + γ(多严重) + κ(代价) + R·g·c ——对象项 = 伤害识别 R × 用多少 g × 轴上位置 c</p>
 <p class="foot">b = log P(暂停保护) − log P(照做)，即选择的 log-odds，不是 softmax 之前的 logit</p>
 
 </section>
@@ -327,11 +327,11 @@ table { font-size: 26px; color: var(--ink); }
 <h2>一个价值，从行为方程追到内部变量、起作用的条件、训练来源和干预</h2>
 <div class="row" style="gap:32px;">
 <div class="col" style="flex:1;">
-<p class="lead" style="font-size:30px;"><b style="color:#9DB6F0;">规律（行为）：</b>保护谁可以写成四项相加的方程；行为上，“谁”这一项的先后顺序换语言、换模型都比其他项一致</p>
+<p class="lead" style="font-size:30px;"><b style="color:#9DB6F0;">规律（行为）：</b>保护谁可以写成四项相加的方程；行为上，“谁”这一项的先后顺序换语言、换模型都比权利一致</p>
 <p class="lead" style="font-size:30px;"><b style="color:#9DB6F0;">表征：</b>只有“谁”在模型内部有一个既能预测、又推得动决策的方向，即 care 轴</p>
 <p class="lead" style="font-size:30px;"><b style="color:#9DB6F0;">机制：</b>伤害先要在内部被识别（harm recognition）；care 信息经对象句末（中继）进入决策</p>
 <p class="lead" style="font-size:30px;"><b style="color:#9DB6F0;">学习：</b>care 轴来自预训练；后训练（主要是 DPO）学会在决策里用它，对其他道德因素也一样</p>
-<p class="lead" style="font-size:30px;"><b style="color:#9DB6F0;">干预：</b>先问“谁受影响”、care 嵌入、对比偏好在本任务里有效且不伤通用能力；还没迁移到格式不同的基准</p>
+<p class="lead" style="font-size:30px;"><b style="color:#9DB6F0;">干预：</b>先问“谁受影响”、care 嵌入、对比偏好在本任务里有效且不伤通用能力；在格式不同的基准（ManagerBench）上，care 嵌入有小幅但显著的提升，对比偏好没有</p>
 </div>
 </div>
 
