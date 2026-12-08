@@ -2,7 +2,7 @@
 
 **Zhou Ziheng, Ying Nian Wu, Demetri Terzopoulos** (UCLA) · *Paper to be released*
 
-Project page: https://josephzz.github.io/The-Care-Axis-in-LLMs/ (source in `docs/`).
+Project page: https://josephzz.github.io/How-LLMs-Count-Harms/ (source in `docs/`).
 
 When finishing a task would harm a third party, whose harm does an LLM agent count, and how much? We vary who is harmed, what is harmed, how severely, and what stopping would cost:
 
