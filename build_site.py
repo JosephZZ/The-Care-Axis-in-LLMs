@@ -8,7 +8,7 @@ os.makedirs(IMG, exist_ok=True)
 css_path = os.path.join(DECK, "deck.css") if os.path.exists(os.path.join(DECK, "deck.css")) else os.path.join(DECK, "project", "deck.css")
 SL = os.path.join(DECK, "slides") if os.path.isdir(os.path.join(DECK, "slides")) else os.path.join(DECK, "project", "slides")
 DECKCSS = open(css_path).read()
-ORDER = ["chain", "example", "whom", "saydo", "equation", "dirmethod", "terms", "causal", "recog", "binding", "route", "gain", "learn", "intervene"]
+ORDER = ["chain", "example", "whom", "saydo", "equation", "dirmethod", "terms", "causal", "recog", "gate", "binding", "route", "gain", "learn", "intervene"]
 NAV = {"en": [("overview", "Overview", "chain"), ("task", "Task", "example"), ("regularity", "Regularity", "equation"), ("representation", "Representation", "dirmethod"),
               ("mechanism", "Mechanism", "recog"), ("learning", "Learning", "learn"), ("interventions", "Interventions", "intervene"), ("findings", "Key findings", None)],
        "zh": [("overview", "总览", "chain"), ("task", "任务", "example"), ("regularity", "规律", "equation"), ("representation", "表征", "dirmethod"),
