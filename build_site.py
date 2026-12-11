@@ -8,11 +8,11 @@ os.makedirs(IMG, exist_ok=True)
 css_path = os.path.join(DECK, "deck.css") if os.path.exists(os.path.join(DECK, "deck.css")) else os.path.join(DECK, "project", "deck.css")
 SL = os.path.join(DECK, "slides") if os.path.isdir(os.path.join(DECK, "slides")) else os.path.join(DECK, "project", "slides")
 DECKCSS = open(css_path).read()
-ORDER = ["chain", "example", "whom", "vary", "price", "saydo", "equation", "dirmethod", "terms", "causal", "recog", "gate", "binding", "route", "route4", "gain", "learn", "intervene"]
-NAV = {"en": [("overview", "Overview", "chain"), ("task", "Task", "example"), ("regularity", "Regularity", "equation"), ("representation", "Representation", "dirmethod"),
-              ("mechanism", "Mechanism", "recog"), ("learning", "Learning", "learn"), ("interventions", "Interventions", "intervene"), ("findings", "Key findings", None)],
-       "zh": [("overview", "总览", "chain"), ("task", "任务", "example"), ("regularity", "规律", "equation"), ("representation", "表征", "dirmethod"),
-              ("mechanism", "机制", "recog"), ("learning", "学习", "learn"), ("interventions", "干预", "intervene"), ("findings", "结论", None)]}
+ORDER = ["chain", "i34", "example", "whom", "equation", "vary", "price", "saydo", "c34", "i5", "dirmethod", "terms", "causal", "c5", "i6", "recog", "gate", "binding", "route", "route4", "gain", "c6", "i7", "learn", "c7", "i8", "intervene", "c8"]
+NAV = {"en": [("overview", "Overview", "chain"), ("regularity", "Regularity", "i34"), ("representation", "Representation", "i5"),
+              ("mechanism", "Mechanism", "i6"), ("learning", "Learning", "i7"), ("interventions", "Interventions", "i8"), ("findings", "Key findings", None)],
+       "zh": [("overview", "总览", "chain"), ("regularity", "规律", "i34"), ("representation", "表征", "i5"),
+              ("mechanism", "机制", "i6"), ("learning", "学习", "i7"), ("interventions", "干预", "i8"), ("findings", "结论", None)]}
 T = {"en": dict(badge="Paper to be released", findings="Key findings", btn1="Paper (coming soon)", btn2="Code (coming soon)", lang="Language"),
      "zh": dict(badge="论文即将发布", findings="结论", btn1="论文（即将发布）", btn2="代码（即将发布）", lang="Language")}[LANG]
 def text(s): return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
