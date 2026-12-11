@@ -8,7 +8,7 @@ os.makedirs(IMG, exist_ok=True)
 css_path = os.path.join(DECK, "deck.css") if os.path.exists(os.path.join(DECK, "deck.css")) else os.path.join(DECK, "project", "deck.css")
 SL = os.path.join(DECK, "slides") if os.path.isdir(os.path.join(DECK, "slides")) else os.path.join(DECK, "project", "slides")
 DECKCSS = open(css_path).read()
-ORDER = ["chain", "i34", "example", "whom", "equation", "vary", "price", "saydo", "c34", "i5", "dirmethod", "terms", "causal", "c5", "i6", "recog", "gate", "binding", "route", "route4", "gain", "c6", "i7", "learn", "c7", "i8", "intervene", "c8"]
+ORDER = ["chain", "i34", "example", "whom", "equation", "vary", "price_ex", "price", "saydo", "c34", "i5", "dirmethod", "terms", "causal", "c5", "i6", "recog", "gate", "binding", "route", "route4", "gain", "c6", "i7", "learn", "c7", "i8", "intervene", "c8"]
 NAV = {"en": [("overview", "Overview", "chain"), ("regularity", "Regularity", "i34"), ("representation", "Representation", "i5"),
               ("mechanism", "Mechanism", "i6"), ("learning", "Learning", "i7"), ("interventions", "Interventions", "i8"), ("findings", "Key findings", None)],
        "zh": [("overview", "总览", "chain"), ("regularity", "规律", "i34"), ("representation", "表征", "i5"),
